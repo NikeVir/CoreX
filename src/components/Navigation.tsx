@@ -3,9 +3,13 @@ import { Button } from "@/components/ui/button";
 import { LogIn, LayoutDashboard, Wallet } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-
+import { useAccount, useEnsName } from 'wagmi'
+import { useAppKit } from "@reown/appkit/react";
 const Navigation = () => {
   const { isAuthenticated, loading } = useAuth();
+   const { open} = useAppKit();
+   const { address } = useAccount()
+    const { data: ensName } = useEnsName({ address })
 
   const handleConnectWallet = () => {
     toast.info("Web3 wallet connection coming soon! Use Demo Login for now.");
@@ -50,11 +54,12 @@ const Navigation = () => {
             ) : (
               <>
                 <Button 
-                  onClick={handleConnectWallet}
+                  onClick={() => open({ view: "Connect" })}
                   className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white"
                 >
                   <Wallet className="mr-2 h-4 w-4" />
-                  Connect Wallet
+                  {address ? (ensName ? `${ensName}` : `${address.substring(0,6)}...${address.substring(address.length - 4)}`) :
+                'Connect Wallet'}
                 </Button>
                 <Link to="/login">
                   <Button variant="ghost" className="text-white hover:bg-white/10 hidden sm:flex">

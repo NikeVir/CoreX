@@ -14,11 +14,12 @@ import Markets from "./pages/Markets";
 import Wallet from "./pages/Wallet";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+import { AppKitProvider } from "./contexts/AppkitProvider";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
+   <AppKitProvider>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
@@ -64,7 +65,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
-  </QueryClientProvider>
+</AppKitProvider>
 );
 
 export default App;
