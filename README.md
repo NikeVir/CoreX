@@ -43,8 +43,9 @@ corex-arc/
 
 
 
-<img width="1910" height="947" alt="image" src="https://github.com/user-attachments/assets/55fd982f-14ef-438d-90b4-aca1f6fddd3b" />
-<img width="1910" height="944" alt="image" src="https://github.com/user-attachments/assets/5359e6f3-9c26-4ca0-9181-cdd5298037d0" />
+![ScreenShot](https://github.com/user-attachments/assets/55fd982f-14ef-438d-90b4-aca1f6fddd3b")
+![ScreenShot](https://github.com/user-attachments/assets/5359e6f3-9c26-4ca0-9181-cdd5298037d0")
+
 
 
 ├── public/                  # Static assets
